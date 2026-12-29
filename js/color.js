@@ -59,11 +59,23 @@
     return 0.22 + Math.pow(norm, 1.35) * 0.78;
   }
 
+  function getKelvinZone(kelvin) {
+    const zones = FP.CONFIG.KELVIN_ZONES;
+    const k = clamp(kelvin, FP.CONFIG.MIN_TEMP, FP.CONFIG.MAX_TEMP);
+    for (let i = 0; i < zones.length; i++) {
+      if (k < zones[i].max || i === zones.length - 1) {
+        return zones[i];
+      }
+    }
+    return zones[0];
+  }
+
   FP.Color = {
     clamp,
     kelvinToRGB,
     rgbString,
     kelvinToCSS,
     kelvinLuminance,
+    getKelvinZone,
   };
 })((window.FP = window.FP || {}));

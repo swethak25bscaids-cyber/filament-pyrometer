@@ -6,9 +6,16 @@ Look through the brass eyepiece, aim at molten and unstable thermal sources, tun
 
 ## Features
 
-- **Disappearing-Filament Mechanic** — True Kelvin blackbody radiation ramp (800 K – 3200 K) drives both the glowing thermal targets and your reference filament.
-- **Arcade Wave Progression** — Stable crucibles, drifting sparks, pulsing reactor cores, and rare calibration prisms scale in speed and precision demand.
-- **Risk-Reward Scoring** — Chain exact matches (±35 K) for combo multipliers up to `x8`, while avoiding filament burnout past 3150 K.
+- **Futuristic Vacuum Tube Laboratory** — Atmospheric dark steel chamber featuring industrial riveted side racks, twin glowing borosilicate tungsten filament chambers, braided high-voltage power conduits, caution rails, and live volumetric lighting reacting to filament temperature.
+- **Kelvin Zones (800 K – 3200 K)** — Color-coded calibration zones across the canvas side column, radial bezel arc, and bottom control deck:
+  - `Z-I SUB-RED` (800–1400 K)
+  - `Z-II FORGE` (1400–2100 K)
+  - `Z-III PYRO` (2100–2700 K)
+  - `Z-IV PLASMA` (2700–3200 K)
+- **Live Telemetry & CRT Oscilloscope** — Digital filament temperature readout, optical lock indicator, vacuum pressure (`TORR`), thermal stress readout, and a real-time harmonic CRT waveform that stabilizes as you approach equilibrium.
+- **Disappearing-Filament Mechanic** — True Kelvin blackbody radiation ramp drives both the glowing thermal targets and your reference filament.
+- **Arcade Wave Progression** — Stable crucibles, drifting embers, pulsing reactor cores, and rare calibration prisms scale in speed and precision demand.
+- **Risk-Reward Scoring** — Chain exact matches (±38 K) for combo multipliers up to `x8`, while avoiding filament burnout past 3020 K.
 - **Procedural Web Audio** — Synthesized filament hum scaled to temperature, brass tuning ticks, harmonic lock chimes, and mute control.
 - **Responsive Canvas & Controls** — DPR-aware HTML5 Canvas supporting mouse, scroll wheel, keyboard, and touch controls across desktop and mobile viewports.
 - **Zero Dependencies** — Pure HTML5, CSS3, and modular vanilla JavaScript. Runs directly in the browser or from any static web server.

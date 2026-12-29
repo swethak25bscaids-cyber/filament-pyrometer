@@ -21,6 +21,7 @@
     const hudCombo = document.getElementById('hud-combo');
     const hudFuses = document.getElementById('hud-fuses');
     const hudFilamentK = document.getElementById('hud-filament-k');
+    const hudZone = document.getElementById('hud-zone');
     const hudStressFill = document.getElementById('hud-stress-fill');
 
     // Buttons & Overlays
@@ -159,6 +160,12 @@
 
       const roundedK = Math.round(game.filamentTemp);
       hudFilamentK.textContent = `${roundedK} K`;
+      if (hudZone) {
+        const z = FP.Color.getKelvinZone(roundedK);
+        hudZone.textContent = `${z.id} ${z.name}`;
+        hudZone.style.color = z.color;
+        hudZone.style.borderColor = z.color;
+      }
       if (document.activeElement !== slider) {
         slider.value = String(roundedK);
       }

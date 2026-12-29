@@ -43,6 +43,14 @@
     // Storage
     STORAGE_BEST_KEY: 'filament_pyrometer_best_v1',
 
+    // Kelvin calibration zones spanning MIN_TEMP..MAX_TEMP
+    KELVIN_ZONES: [
+      { id: 'Z-I',   name: 'SUB-RED', min: 800,  max: 1400, color: '#e04f2a', glow: 'rgba(224, 79, 42, 0.35)' },
+      { id: 'Z-II',  name: 'FORGE',   min: 1400, max: 2100, color: '#ff9e32', glow: 'rgba(255, 158, 50, 0.38)' },
+      { id: 'Z-III', name: 'PYRO',    min: 2100, max: 2700, color: '#ffd978', glow: 'rgba(255, 217, 120, 0.42)' },
+      { id: 'Z-IV',  name: 'PLASMA',  min: 2700, max: 3200, color: '#9ee8ff', glow: 'rgba(158, 232, 255, 0.45)' },
+    ],
+
     // Game states
     STATE: {
       TITLE: 'TITLE',
