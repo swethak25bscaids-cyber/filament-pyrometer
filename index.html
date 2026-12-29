@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="Filament Pyrometer — an HTML5 Canvas optical temperature-matching arcade game." />
+  <meta name="theme-color" content="#0d0b09" />
+  <title>Filament Pyrometer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Instrument Bar -->
+    <header class="hud-header" aria-label="Game status">
+      <div class="brand">
+        <span class="brand-pip" aria-hidden="true"></span>
+        <div>
+          <h1 class="brand-title">FILAMENT PYROMETER</h1>
+          <p class="brand-sub">OPTICAL CALIBRATION UNIT MK-IV</p>
+        </div>
+      </div>
+
+      <div class="hud-metrics">
+        <div class="metric">
+          <span class="metric-label">SCORE</span>
+          <span class="metric-value" id="hud-score">000000</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">BEST</span>
+          <span class="metric-value metric-dim" id="hud-best">000000</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">WAVE</span>
+          <span class="metric-value" id="hud-wave">01</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">COMBO</span>
+          <span class="metric-value metric-accent" id="hud-combo">x1</span>
+        </div>
+        <div class="metric">
+          <span class="metric-label">FUSES</span>
+          <span class="fuse-rack" id="hud-fuses" aria-label="Calibration fuses remaining">
+            <span class="fuse-pip active"></span>
+            <span class="fuse-pip active"></span>
+            <span class="fuse-pip active"></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button type="button" class="icon-btn" id="btn-mute" title="Toggle Audio (M)" aria-label="Toggle audio" aria-pressed="false">
+          <span id="mute-label">SFX ON</span>
+        </button>
+        <button type="button" class="icon-btn" id="btn-pause" title="Pause (P)" aria-label="Pause game" disabled>
+          <span>PAUSE</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Canvas Stage -->
+    <main class="stage-wrap">
+      <div class="canvas-frame" id="canvas-frame">
+        <canvas id="game-canvas" width="960" height="640" aria-label="Filament Pyrometer game canvas"></canvas>
+
+        <!-- Title Overlay -->
+        <section class="overlay overlay-visible" id="overlay-title" role="dialog" aria-labelledby="title-heading">
+          <div class="overlay-card">
+            <div class="badge-tag">OPTICAL ARCADE · 800–3200 K</div>
+            <h2 id="title-heading" class="overlay-title">FILAMENT<br /><span>PYROMETER</span></h2>
+            <p class="overlay-copy">
+              Aim at radiant thermal targets and tune your tungsten filament until it
+              <strong>vanishes</strong> into the target's glow. Lock the reading before
+              the source destabilizes.
+            </p>
+            <div class="control-pills">
+              <div class="pill"><kbd>MOUSE</kbd> / <kbd>A D</kbd> Aim</div>
+              <div class="pill"><kbd>WHEEL</kbd> / <kbd>W S</kbd> Tune K</div>
+              <div class="pill"><kbd>CLICK</kbd> / <kbd>SPACE</kbd> Lock</div>
+              <div class="pill"><kbd>SHIFT</kbd> Fine Tune</div>
+            </div>
+            <button type="button" class="primary-btn" id="btn-start">CALIBRATE &amp; PLAY</button>
+          </div>
+        </section>
+
+        <!-- Pause Overlay -->
+        <section class="overlay" id="overlay-pause" role="dialog" aria-labelledby="pause-heading" aria-hidden="true">
+          <div class="overlay-card compact">
+            <div class="badge-tag">SHUTTER CLOSED</div>
+            <h2 id="pause-heading" class="overlay-title small">PAUSED</h2>
+            <div class="btn-stack">
+              <button type="button" class="primary-btn" id="btn-resume">RESUME</button>
+              <button type="button" class="secondary-btn" id="btn-restart-pause">RESTART SHIFT</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Game Over Overlay -->
+        <section class="overlay" id="overlay-gameover" role="dialog" aria-labelledby="gameover-heading" aria-hidden="true">
+          <div class="overlay-card">
+            <div class="badge-tag danger" id="gameover-badge">FUSES BLOWN</div>
+            <h2 id="gameover-heading" class="overlay-title small">SHIFT COMPLETE</h2>
+            <div class="summary-grid">
+              <div class="summary-cell">
+                <span class="summary-label">FINAL SCORE</span>
+                <span class="summary-val" id="go-score">0</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">HIGH SCORE</span>
+                <span class="summary-val accent" id="go-best">0</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">READINGS</span>
+                <span class="summary-val" id="go-readings">0</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">AVG ERROR</span>
+                <span class="summary-val" id="go-error">—</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">MAX COMBO</span>
+                <span class="summary-val" id="go-combo">x1</span>
+              </div>
+              <div class="summary-cell">
+                <span class="summary-label">WAVE</span>
+                <span class="summary-val" id="go-wave">01</span>
+              </div>
+            </div>
+            <button type="button" class="primary-btn" id="btn-restart">RECALIBRATE</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Bottom Current Control Deck -->
+    <footer class="control-deck" aria-label="Filament current controls">
+      <div class="readout-block">
+        <span class="readout-label">FILAMENT</span>
+        <span class="readout-value" id="hud-filament-k">1600 K</span>
+      </div>
+
+      <div class="slider-group">
+        <label for="temp-slider" class="sr-only">Filament Temperature in Kelvin</label>
+        <div class="slider-scale" aria-hidden="true">
+          <span>800K</span>
+          <span>1400K</span>
+          <span>2000K</span>
+          <span>2600K</span>
+          <span>3200K</span>
+        </div>
+        <div class="slider-track-wrap">
+          <input
+            type="range"
+            id="temp-slider"
+            min="800"
+            max="3200"
+            step="5"
+            value="1600"
+            aria-label="Filament temperature slider"
+          />
+        </div>
+      </div>
+
+      <div class="deck-right">
+        <div class="heat-meter" title="Filament thermal stress">
+          <span class="readout-label">STRESS</span>
+          <div class="heat-bar">
+            <div class="heat-fill" id="hud-stress-fill"></div>
+          </div>
+        </div>
+        <button type="button" class="lock-btn" id="btn-lock" disabled>
+          <span>LOCK</span>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Ordered Classic Scripts (works over both file:// and HTTP) -->
+  <script defer src="js/config.js"></script>
+  <script defer src="js/color.js"></script>
+  <script defer src="js/audio.js"></script>
+  <script defer src="js/input.js"></script>
+  <script defer src="js/entities.js"></script>
+  <script defer src="js/renderer.js"></script>
+  <script defer src="js/game.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
