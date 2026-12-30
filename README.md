@@ -1,4 +1,4 @@
-# Filament Pyrometer
+Filament Pyrometer
 
 An HTML5 Canvas arcade game inspired by the **disappearing-filament optical pyrometer**—a classic precision instrument used to measure extreme temperatures by matching the incandescence of a glowing tungsten filament against a radiant target.
 
